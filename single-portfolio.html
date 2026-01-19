@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio Detail - Abdelrahman Essam</title>
+
+    <link rel="stylesheet" type="text/css" href="css/vendor.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Roboto:wght@400;700;900&family=Six+Caps&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-bs-theme="dark">
+    <!-- Navigation -->
+    <div class="nav nav-overlay">
+    <div class="nav__content">
+      <ul class="nav__list">
+        <li class="nav__list-item active-nav">
+          <a href="index.html" class="hover-target">Home</a>
+        </li>
+        <li class="nav__list-item">
+          <a href="portfolio-masonry.html" class="hover-target">Portfolio</a>
+        </li>
+        <li class="nav__list-item">
+          <a href="single-portfolio.html" class="hover-target">Single Portfolio</a>
+        </li>
+        <li class="nav__list-item">
+          <a href="single-post.html" class="hover-target">Achievement</a>
+        </li>
+        <li class="nav__list-item">
+          <a href="contact.html" class="hover-target">Contact me</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+    <nav id="navbar" class="position-absolute">
+        <input id="menu-toggle" type="checkbox" />
+        <label class="menu-btn" for="menu-toggle"><span></span></label>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="col-lg-3 position-fixed z-1 h-100" data-aos="slide-right" data-aos-delay="200">
+        <div class="sidebar p-4 p-lg-5 vh-100 d-flex flex-column position-relative">
+            <a href="index.html" class="logo mb-0 text-decoration-none">Abdelrahman.</a>
+            <p class="bio mt-4 d-none d-lg-block" style="max-width: 200px">
+                OVER THE PAST YEARS I'VE WORKED ON DATA ANALYSIS PROJECTS,
+                TRANSFORMING RAW DATA INTO CLEAR INSIGHTS. SPECIALIZED IN BUILDING
+                DASHBOARDS WITH POWER BI & SQL, IMPROVING DECISION-MAKING AND
+                BUSINESS PERFORMANCE. PASSIONATE ABOUT DATA VISUALIZATION, CLEAN
+                MODELS, AND TURNING NUMBERS INTO MEANINGFUL STORIES.
+            </p>
+
+            <div class="social-icons mt-auto mb-4 d-none d-lg-flex flex-column">
+                <a href="https://www.facebook.com/abdo.esam.3576" class="social-icon" aria-label="Facebook"><i
+                        class="fab fa-facebook-f"></i></a>
+                <a href="https://github.com/Abdo-3ssam" class="social-icon" aria-label="GitHub" target="_blank"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/abdo__3ssam/" class="social-icon" aria-label="Instagram"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/abdo-essam-70a15132a/" class="social-icon" aria-label="LinkedIn"><i
+                        class="fab fa-linkedin-in"></i></a>
+            </div>
+
+            <div class="personal-info d-none d-lg-flex">
+                <p class="job-title mb-2">DATA ANALYST / DASHBOARD DEVELOPER</p>
+                <p class="location">Giza, Egypt</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-9 offset-lg-3">
+        <div class="container py-5">
+            <section id="single-portfolio" class="pt-5 px-4 px-lg-5 my-5">
+                <div class="portfolio-detail" data-aos="fade-up">
+                    <!-- Breadcrumb -->
+                    <nav aria-label="breadcrumb" class="mb-4">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Project Detail</li>
+                        </ol>
+                    </nav>
+                    <h2 class="name mb-4 slide-up text-uppercase" id="portfolio-title"></h2>
+                    <!-- Flex container للصورة والنص -->
+                    <div class="portfolio-flex d-flex flex-column flex-lg-row align-items-start gap-4 mb-5">
+                        <!-- الصورة -->
+                        <div class="image-wrapper flex-shrink-0" style="width: 45%;">
+                            <img id="portfolio-img" src="" alt="" class="img-fluid shadow-lg rounded" />
+                        </div>
+
+                        <!-- النص -->
+                        <div class="portfolio-text" style="width: 55%;">
+                            <p id="portfolio-date" class="text-orange mb-2"></p>
+                            <h4 class="mb-3 text-danger">Project Overview</h4>
+                            <div id="portfolio-desc" class="text-secondary" style="line-height: 1.8;"></div>
+
+                            <!-- أزرار جنب بعض -->
+                            <div class="d-flex gap-2 mt-4">
+                                <a href="portfolio-masonry.html" class="btn btn-outline-danger px-4 py-2 text-uppercase"
+                                    style="font-size: 12px; letter-spacing: 2px; border-radius: 25px;">
+                                    Back to Portfolio
+                                </a>
+
+                                <a id="portfolio-github" href="#" target="_blank"
+                                    class="btn btn-outline-light px-4 py-2 text-uppercase"
+                                    style="font-size: 12px; letter-spacing: 2px; border-radius: 25px; display:none;">
+                                    View on GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- بيانات المشاريع -->
+    <script>
+    const portfolioItems = {
+    1: {
+        title: "Financial Analysis Dashboard",
+        img: "images/technology-hologram-indoors (1).jpg",
+        date: "01/01/2025",
+        desc: `A sophisticated Business Intelligence solution designed to bridge the gap between raw financial data and strategic decision-making. 
+        This dashboard enables companies and financial analysts to visualize complex datasets, track KPIs, perform trend analysis, and uncover actionable insights that drive investment and business decisions. 
+        Features include interactive charts, period-over-period performance comparison, expense breakdowns by category, and comprehensive reporting for executive stakeholders.
+        Users can analyze revenue streams, evaluate departmental performance, identify cost-saving opportunities, and forecast future financial trends. 
+        The platform supports real-time data integration, allowing decision-makers to respond proactively to market fluctuations and internal operational changes.
+        Advanced filtering options, drill-down capabilities, and scenario simulations empower users to test assumptions and explore "what-if" scenarios, making it an indispensable tool for CFOs, financial analysts, and corporate strategists.`,
+        github: "https://github.com/Abdo-3ssam/Financial-Analysis"
+    },
+    2: {
+        title: "Management Dashboard",
+        img: "images/technology-hologram-indoors.jpg",
+        date: "12/02/2025",
+        desc: `An executive-level management dashboard developed with Power BI and SQL to provide a 360° overview of business performance. 
+        It integrates financial, operational, and HR data to monitor departmental KPIs, resource utilization, and productivity metrics. 
+        The dashboard offers drill-down capabilities, dynamic visualizations, and predictive analytics to support informed decision-making at the organizational level.
+        Managers can track employee performance, identify bottlenecks in processes, and allocate resources efficiently. 
+        Predictive insights allow forecasting of project timelines, financial outcomes, and operational risks. 
+        Advanced visual storytelling presents complex data in intuitive charts, heatmaps, and KPI cards, ensuring executives can quickly comprehend the state of their organization and take data-driven actions to improve efficiency, profitability, and employee satisfaction.`,
+        github: "https://github.com/Abdo-3ssam/Management-Dashboard"
+    },
+    3: {
+        title: "Udemy Analytics",
+        img: "images/technology-concept-with-futuristic-element.jpg",
+        date: "05/03/2025",
+        desc: `An analytical dashboard designed for online learning platforms. Using Power BI, it provides deep insights into user engagement, course completion rates, enrollment trends, and revenue generation. 
+        The project enables instructors and platform administrators to optimize course content, monitor student retention, and identify areas for growth using interactive KPIs and visual storytelling.
+        Users can track student behavior, including time spent per course module, drop-off points, and assessment scores. 
+        Revenue analytics include subscription patterns, course profitability, and lifetime value of learners. 
+        Customizable dashboards allow filtering by instructor, course category, or region. 
+        This tool empowers educational businesses to improve course quality, enhance learner satisfaction, and increase platform profitability through data-driven decisions and actionable insights.`,
+        github: "https://github.com/Abdo-3ssam/Udemy-Analytics"
+    },
+    4: {
+        title: "E-commerce Analysis",
+        img: "images/business-technology-showing-data-analytics-digital-interface.jpg",
+        date: "20/04/2025",
+        desc: `A data-driven e-commerce analytics project built with Power BI and Excel to explore sales dynamics, customer behavior, and marketing effectiveness. 
+        It tracks conversion rates, average order values, product performance, inventory turnover, and regional sales trends. 
+        Insights from this dashboard enable businesses to optimize pricing, promotions, inventory allocation, and customer engagement strategies for maximum profitability.
+        Additional features include segmentation analysis, cohort tracking, and customer lifetime value calculations. 
+        Marketing campaign performance is visualized with real-time ROI metrics, enabling managers to refine targeting strategies. 
+        Product recommendations, inventory forecasting, and predictive sales analysis help e-commerce teams make proactive operational decisions and maintain competitive advantage in a fast-paced digital marketplace.`,
+        github: "https://github.com/Abdo-3ssam/Ecommerce-Analysis"
+    },
+    5: {
+        title: "Uber Analytics",
+        img: "images/blue car under a cell phone lying down with a map .webp",
+        date: "15/05/2025",
+        desc: `A comprehensive data analytics project that investigates operational and business performance for ride-hailing services. 
+        The dashboard examines trip volumes, peak demand times, driver efficiency, geographic coverage, pricing trends, and customer satisfaction metrics. 
+        It provides actionable insights for business optimization, route planning, pricing strategy, and operational efficiency, empowering decision-makers to improve service quality and profitability.
+        The analytics include driver activity heatmaps, trip duration distributions, surge pricing effects, and market penetration metrics. 
+        Passenger demographics and feedback are analyzed to tailor service offerings and marketing campaigns. 
+        Forecasting models predict demand surges, allowing proactive driver allocation and minimizing wait times, resulting in higher satisfaction rates and improved operational margins for the company.`,
+        github: "https://github.com/Abdo-3ssam/Uber-Analytics"
+    },
+    6: {
+        title: "ATM Transaction Analytics",
+        img: "images/a man is secretly buying a illegal POS device from.webp",
+        date: "01/01/2026",
+        desc: `The ATM Transaction Analytics Dashboard is a full-scale business intelligence solution analyzing transactional patterns across ATMs. 
+        It uncovers usage trends, withdrawal frequency, peak transaction times, geographic distribution, and potential anomalies for fraud detection. 
+        This project enables banks and financial institutions to optimize ATM placement, improve service availability, and enhance customer experience through data-driven operational insights.
+        Detailed analysis includes card type distribution, transaction amounts, withdrawal vs deposit ratios, and ATM downtime tracking. 
+        Risk management metrics detect unusual activity patterns for fraud prevention. 
+        Reporting tools provide executive summaries, branch-level insights, and predictive analytics for cash replenishment schedules, operational planning, and strategic decision-making in retail banking operations.`,
+        github: "https://github.com/Abdo-3ssam/ATM-Transaction-Analytics"
+    },
+    7: {
+        title: "Emergency Room Analytics",
+        img: "images/patients in hospital.webp",
+        date: "10/06/2025",
+        desc: `A healthcare analytics project aimed at optimizing emergency room operations. 
+        Using Power BI and Excel, it tracks patient volume, wait times, departmental referrals, and satisfaction scores. 
+        The dashboard provides actionable insights for hospital administrators, improves resource allocation, enhances patient flow, and supports equity-driven care delivery, helping healthcare teams make evidence-based operational decisions.
+        Performance metrics include triage efficiency, patient turnaround time, staff workload distribution, and resource utilization. 
+        Predictive models anticipate patient influx during peak periods, enabling proactive staff scheduling. 
+        Detailed visualizations support decision-making in clinical and operational areas, improving patient care quality, reducing wait times, and enhancing overall hospital performance management.`,
+        github: "https://github.com/Abdo-3ssam/Emergency-Room-Analytics"
+    },
+    8: {
+        title: "Adidas Store Analytics",
+        img: "images/room of running sneakers.webp",
+        date: "10/11/2025",
+        desc: `A Power BI-driven retail analytics project dedicated to Adidas stores. It integrates sales, inventory, and customer behavior to provide a holistic view of store performance. 
+        Key insights include product category performance, stock turnover, revenue per location, footfall conversion, and seasonality trends. 
+        The dashboard supports inventory management, sales optimization, and strategic planning, enhancing decision-making for both store managers and corporate analysts.
+        Customer segmentation analysis reveals purchasing patterns and product preferences. 
+        Trend analysis helps predict demand for new releases, while marketing campaign impact is tracked to evaluate ROI. 
+        The platform provides actionable insights to optimize inventory, staff allocation, store layout, and promotional strategies, boosting both sales performance and customer satisfaction.`,
+        github: "https://github.com/Abdo-3ssam/Adidas-Store-Analytics"
+    },
+    9: {
+        title: "Cars Analytics",
+        img: "images/Generate an artwork featuring a stylish gentleman .webp",
+        date: "10/12/2025",
+        desc: `An in-depth automotive analytics project designed to study car market dynamics, brand competitiveness, and consumer purchasing behavior using Power BI. 
+        The dashboard integrates sales volumes, pricing, geographic performance, vehicle segmentation, and revenue metrics. 
+        It tracks key KPIs such as units sold, dealer efficiency, revenue by brand, and market share trends. 
+        Advanced visuals allow drill-down by model, region, and price segment, providing strategic insights for automotive companies, marketers, and business analysts seeking actionable intelligence on market and operational trends.
+        Additional analytics include competitor benchmarking, customer sentiment analysis, and promotion effectiveness. 
+        Predictive insights support inventory management, pricing strategies, and marketing campaigns, enabling automotive companies to respond rapidly to changing market conditions and maximize profitability while maintaining brand competitiveness.`,
+        github: "https://github.com/Abdo-3ssam/Cars-Analytics"
+    }
+};
+
+
+
+        // تحميل المشروع بناء على الرابط
+        function loadProject() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const itemId = urlParams.get('item') || 1;
+            const item = portfolioItems[itemId];
+
+            if (item) {
+                document.getElementById('portfolio-title').textContent = item.title;
+                document.getElementById('portfolio-img').src = item.img;
+                document.getElementById('portfolio-img').alt = item.title;
+                document.getElementById('portfolio-desc').innerHTML = item.desc;
+                document.getElementById('portfolio-date').textContent = "Date: " + item.date;
+                document.title = item.title + " - Abdelrahman Essam";
+
+                const githubLink = document.getElementById('portfolio-github');
+                if (item.github) {
+                    githubLink.href = item.github;
+                    githubLink.style.display = "inline-block";
+                } else {
+                    githubLink.style.display = "none";
+                }
+            } else {
+                document.getElementById('portfolio-title').textContent = "Project Not Found";
+                document.getElementById('portfolio-desc').textContent = "Sorry, the project you are looking for does not exist.";
+                document.getElementById('portfolio-github').style.display = "none";
+                document.getElementById('portfolio-date').textContent = "";
+            }
+        }
+
+        window.onload = loadProject;
+    </script>
+
+    <style>
+        .text-orange {
+            color: #888;
+        }
+
+        .breadcrumb-item a {
+            color: #888;
+        }
+
+        .breadcrumb-item.active {
+            color: #fff;
+        }
+
+        #portfolio-desc {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .portfolio-flex img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 992px) {
+            .portfolio-flex {
+                flex-direction: column;
+            }
+
+            .portfolio-flex .image-wrapper,
+            .portfolio-flex .portfolio-text {
+                width: 100% !important;
+            }
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-1.11.0.min.js"></script>
+    <script src="js/plugins.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
